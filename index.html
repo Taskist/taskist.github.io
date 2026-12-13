@@ -1,299 +1,480 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Taskist - Simple Open Source Project Management</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Taskist · Open-source task &amp; bug tracking for software teams</title>
+    <meta name="description" content="Taskist is a self-hosted, MIT-licensed task, change request and bug tracker with GitHub/GitLab integration, code reviews, releases, a wiki, single sign-on and two-factor sign-in." />
+    <meta name="theme-color" content="#070b14" />
+    <meta property="og:title" content="Taskist · Open-source task & bug tracking" />
+    <meta property="og:description" content="From bug report to merged fix to release. Self-hosted on .NET and SQL Server, MIT-licensed." />
+    <meta property="og:image" content="https://taskist.github.io/assets/images/screens/backlog.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/images/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link href="assets/css/site.css" rel="stylesheet" />
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        "core-primary": "#00a3c2",
-                        "core-accent": "#04eeb2",
-                        "core-dark": "#00839e",
-                        "core-light": "#80f7d9",
-                        "gray-bg": "#f8fafc",
-                    },
-                    fontFamily: {
-                        sans: ["Inter", "sans-serif"],
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="assets/js/site.js"></script>
 </head>
-<body class="bg-gray-50 text-gray-800">
-    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-md">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-3xl font-extrabold tracking-tight text-core-primary">
-                <img src="assets/images/logo.png" class="header-logo" alt="Taskist" />
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="#top" class="nav__brand" aria-label="Taskist home">
+                <img src="assets/images/logo.png" width="180" height="40" alt="Taskist" />
             </a>
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="#features" class="text-gray-600 hover:text-core-primary font-medium transition-colors">Features</a>
-                <a href="#demo" class="text-gray-600 hover:text-core-primary font-medium transition-colors">Demo</a>
-                <a href="#roadmap" class="text-gray-600 hover:text-core-primary font-medium transition-colors">Roadmap</a>
+            <nav class="nav__links" id="nav-links" aria-label="Main">
+                <a href="#workflow">How it works</a>
+                <a href="#features">Features</a>
+                <a href="#tour">Tour</a>
+                <a href="#whats-new">What's new</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#quick-start" class="nav__mobile-only">Quick start</a>
+                <a href="https://github.com/Taskist/taskist" class="nav__mobile-only" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+            <div class="nav__actions">
+                <a href="https://github.com/Taskist/taskist" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0112 6.84c.85 0 1.71.12 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+                    <span>Star</span>
+                </a>
+                <a href="#quick-start" class="btn btn--primary btn--sm">Get started</a>
+                <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
-            <a href="https://github.com/taskist/taskist"
-               target="_blank"
-               class="hidden md:flex items-center space-x-2 bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors shadow-lg">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill-rule="evenodd"
-                          d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"
-                          clip-rule="evenodd"></path>
-                </svg>
-                <span>GitHub</span>
-            </a>
-            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                </svg>
-            </button>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2 bg-white border-t border-gray-100">
-            <a href="#features" class="block text-gray-600 hover:text-core-primary transition-colors py-1">Features</a>
-            <a href="#demo" class="block text-gray-600 hover:text-core-primary transition-colors py-1">Demo</a>
-            <a href="#roadmap" class="block text-gray-600 hover:text-core-primary transition-colors py-1">Roadmap</a>
-            <a href="https://github.com/taskist/taskist" target="_blank" class="block text-gray-600 hover:text-core-primary transition-colors py-1">GitHub</a>
         </div>
     </header>
 
-    <main>
-        <section id="home" class="relative pt-24 pb-32 sm:pt-32 lg:pt-40 overflow-hidden">
-            <div aria-hidden="true" class="absolute inset-0 -z-10">
-                <div class="absolute inset-x-0 top-0 h-[700px] bg-gradient-to-b from-core-light/20"></div>
-                <div class="absolute top-0 left-0 -ml-48 -mt-24 w-[700px] h-[700px] rounded-full bg-core-primary/10 blur-3xl"></div>
-                <div class="absolute top-1/2 right-0 -mr-48 -mt-24 w-[600px] h-[600px] rounded-full bg-core-accent/10 blur-3xl"></div>
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero__bg" aria-hidden="true">
+                <div class="orb orb--teal"></div>
+                <div class="orb orb--yellow"></div>
+                <div class="grid-lines"></div>
             </div>
-            <div class="container mx-auto px-6 text-center relative z-10">
-                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight tracking-tight">
-                    <span class="block mb-2">Simplified, Open-Source</span>
-                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-core-primary to-core-accent"> CR, Bug, & Feature Tracking. </span>
+            <div class="container hero__content">
+                <a href="https://github.com/Taskist/taskist/releases/tag/v1.2.0" class="pill reveal" target="_blank" rel="noopener">
+                    <span class="pill__tag">New</span>
+                    <span>v1.2.0: watchers, @mentions, task links &amp; templates</span>
+                    <span class="pill__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <h1 class="hero__title reveal">
+                    Track the work.<br />
+                    <span class="gradient-text">Ship the code.</span><br />
+                    Keep it yours.
                 </h1>
-                <p class="mt-8 max-w-3xl mx-auto text-xl text-gray-600">
-                    Taskist is the straightforward, self-hosted solution your development team needs. Manage Change Requests (CRs), prioritize Bugs,
-                    and plan Features in one clean, clutter-free environment.
+                <p class="hero__lead reveal">
+                    Taskist is an open-source tracker for tasks, change requests and bugs that knows about your code.
+                    Plan on a backlog and board, review merge requests from GitHub or GitLab, ship in versioned releases,
+                    and keep your knowledge in a built-in wiki, all on your own server.
                 </p>
-                <div class="mt-10 flex justify-center items-center gap-5 flex-wrap">
-                    <a href="#demo"
-                       class="bg-core-primary text-white font-semibold px-10 py-3.5 rounded-xl shadow-xl hover:bg-core-dark transition-all transform hover:scale-[1.02] focus:ring-4 focus:ring-core-light focus:ring-offset-2">
-                        Live Demo (Comming soon)
+                <div class="hero__cta reveal">
+                    <a href="#quick-start" class="btn btn--primary btn--lg">
+                        Deploy with Docker
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
                     </a>
-                    <a href="https://github.com/taskist/taskist"
-                       target="_blank"
-                       class="bg-white text-gray-800 font-semibold px-10 py-3.5 rounded-xl shadow-lg hover:bg-gray-100 transition-all transform hover:scale-[1.02] border border-gray-200">
-                        View on GitHub
-                    </a>
+                    <button class="terminal-chip" type="button" data-copy="docker compose up -d" aria-label="Copy command: docker compose up -d">
+                        <span class="terminal-chip__prompt">$</span>
+                        <code>docker compose up -d</code>
+                        <span class="terminal-chip__copy" data-copy-label>Copy</span>
+                    </button>
                 </div>
+                <ul class="hero__meta reveal" aria-label="Highlights">
+                    <li><span class="dot dot--teal"></span>MIT licensed</li>
+                    <li><span class="dot dot--yellow"></span>No per-seat pricing</li>
+                    <li><span class="dot dot--teal"></span>.NET 10 &amp; SQL Server</li>
+                </ul>
             </div>
-        </section>
 
-        <section id="features" class="py-24 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl font-extrabold text-gray-900">Core Capabilities for Engineering Teams</h2>
-                    <p class="mt-4 text-xl text-gray-600">A focused toolset to manage your entire development lifecycle—from concept to code.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    <div class="feature-card bg-gray-50 p-8 rounded-xl border border-gray-200">
-                        <div class="bg-indigo-600 text-white rounded-xl w-14 h-14 flex items-center justify-center mb-4 shadow-lg">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      stroke-width="2"
-                                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                            </svg>
+            <div class="container showcase">
+                <div class="showcase__frame" id="showcase">
+                    <div class="browser">
+                        <div class="browser__bar">
+                            <span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span>
+                            <span class="browser__url">taskist.your-company.com/Backlog</span>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">Unified Tracking (CR, Bug, Feature)</h3>
-                        <p class="text-gray-600">
-                            Log and organize all work types—formal Change Requests, critical Bugs, and strategic Features—in a single, consolidated
-                            view. Never lose sight of priorities.
-                        </p>
+                        <img src="assets/images/screens/backlog.png" width="1920" height="878"
+                             alt="Taskist backlog with tasks, change requests and bugs across projects" />
                     </div>
-                    <div class="feature-card bg-gray-50 p-8 rounded-xl border border-gray-200">
-                        <div class="bg-purple-600 text-white rounded-xl w-14 h-14 flex items-center justify-center mb-4 shadow-lg">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      stroke-width="2"
-                                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-purple-700">Direct Assignment &amp; Status Workflow</h3>
-                        <p class="text-gray-600">
-                            Easily assign tasks, define clear statuses, and provide comments. The simple UI reduces cognitive load, allowing teams to collaborate
-                            efficiently without friction.
-                        </p>
+                    <div class="float-card float-card--a" aria-hidden="true">
+                        <span class="float-card__icon float-card__icon--merge">
+                            <svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M8.5 6H13a5 5 0 015 5v4.5"/></svg>
+                        </span>
+                        <span><strong>MR !42 merged</strong><small>#36 moved to Resolved</small></span>
                     </div>
-                    <div class="feature-card bg-gray-50 p-8 rounded-xl border border-gray-200">
-                        <div class="bg-pink-600 text-white rounded-xl w-14 h-14 flex items-center justify-center mb-4 shadow-lg">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      stroke-width="2"
-                                      d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-pink-700">Self-Hosted Security &amp; Control</h3>
-                        <p class="text-gray-600">
-                            As a true Open Source solution, you maintain complete ownership of your infrastructure and data. Deploy Taskist directly onto your
-                            private network.
-                        </p>
+                    <div class="float-card float-card--b" aria-hidden="true">
+                        <span class="float-card__icon float-card__icon--mention">@</span>
+                        <span><strong>Kiran mentioned you</strong><small>on #20 Push notifications</small></span>
                     </div>
-                    <div class="feature-card bg-gray-50 p-8 rounded-xl border border-gray-200">
-                        <div class="bg-indigo-600 text-white rounded-xl w-14 h-14 flex items-center justify-center mb-4 shadow-lg">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">Bootstrap 5 &amp; SQL Server Ready</h3>
-                        <p class="text-gray-600">
-                            Built on modern, stable standards—Bootstrap 5 for a responsive UI and SQL Server for enterprise-grade data handling and
-                            scalability.
-                        </p>
+                    <div class="float-card float-card--c" aria-hidden="true">
+                        <span class="float-card__icon float-card__icon--release">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+                        </span>
+                        <span><strong>Release 1.4.2</strong><small>version generated</small></span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="demo" class="py-24 bg-gray-50">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-4xl font-extrabold text-gray-900">Experience the Clean UI</h2>
-                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
-                    See how Taskist simplifies your workflow. No sign-up, no commitment—just clarity.
-                </p>
-                <div class="mt-12 bg-white rounded-xl shadow-2xl p-6 max-w-6xl mx-auto border border-gray-100 overflow-hidden">
-                    <svg class="w-full h-auto rounded-lg shadow-inner" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="0" y="0" width="1200" height="600" rx="12" fill="#F3F4F6" />
-                        <rect x="20" y="20" width="1160" height="40" rx="8" fill="#FFFFFF" class="shadow-md" />
-                        <circle cx="40" cy="40" r="10" fill="#EF4444" />
-                        <circle cx="65" cy="40" r="10" fill="#F59E0B" />
-                        <circle cx="90" cy="40" r="10" fill="#04EEB2" />
-                        <rect x="20" y="80" width="200" height="500" rx="8" fill="#FFFFFF" class="shadow-inner" />
-                        <rect x="240" y="80" width="940" height="500" rx="8" fill="#FFFFFF" class="shadow-inner" />
-                        <rect x="250" y="95" width="250" height="20" rx="4" fill="#00a3c2" />
-                        <rect x="250" y="140" width="150" height="15" rx="4" fill="#D1D5DB" />
-                        <rect x="250" y="165" width="300" height="15" rx="4" fill="#E5E7EB" />
-                        <rect x="250" y="200" width="150" height="20" rx="4" fill="#04eeb2" />
-                        <rect x="250" y="245" width="150" height="15" rx="4" fill="#D1D5DB" />
-                        <rect x="250" y="270" width="300" height="15" rx="4" fill="#E5E7EB" />
-                        <rect x="35" y="100" width="170" height="15" rx="4" fill="#374151" />
-                        <rect x="35" y="140" width="150" height="10" rx="4" fill="#6B7280" />
-                    </svg>
-                </div>
-                <div class="mt-12">
-                    <a href="#"
-                       class="bg-core-primary text-white font-semibold px-12 py-4 rounded-xl shadow-2xl hover:bg-core-dark transition-all transform hover:scale-[1.05] focus:ring-4 focus:ring-core-light focus:ring-offset-2">
-                        Live Demo (Comming soon)
-                    </a>
+        <section class="stack" aria-label="Works with">
+            <div class="container stack__inner">
+                <span class="stack__label">Works with</span>
+                <ul class="stack__list">
+                    <li>GitHub</li>
+                    <li>GitLab</li>
+                    <li>Microsoft Teams</li>
+                    <li>Slack</li>
+                    <li>Discord</li>
+                    <li>Mattermost</li>
+                    <li>Keycloak</li>
+                    <li>Entra ID</li>
+                    <li>Okta</li>
+                    <li>Docker</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="workflow">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="eyebrow">How it works</span>
+                    <h2>From bug report to release,<br /><span class="gradient-text">in one place.</span></h2>
+                    <p>Taskist follows a change all the way through, so nobody has to ask "is this fixed yet?"</p>
+                </header>
+                <ol class="flow">
+                    <li class="flow__step reveal">
+                        <span class="flow__num">01</span>
+                        <div class="flow__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+                        <h3>Report</h3>
+                        <p>Log a bug, change request or to-do from a template, with priority, module and tags.</p>
+                    </li>
+                    <li class="flow__step reveal">
+                        <span class="flow__num">02</span>
+                        <div class="flow__icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+                        <h3>Plan</h3>
+                        <p>Prioritise on the backlog and board, assign a developer and tester, link blockers.</p>
+                    </li>
+                    <li class="flow__step reveal">
+                        <span class="flow__num">03</span>
+                        <div class="flow__icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3-12 6"/></svg></div>
+                        <h3>Branch</h3>
+                        <p>Create the branch and merge request straight from the task, on GitHub or GitLab.</p>
+                    </li>
+                    <li class="flow__step reveal">
+                        <span class="flow__num">04</span>
+                        <div class="flow__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div>
+                        <h3>Review</h3>
+                        <p>Approve, comment, rebase and merge from Taskist, under each reviewer's own account.</p>
+                    </li>
+                    <li class="flow__step reveal">
+                        <span class="flow__num">05</span>
+                        <div class="flow__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+                        <h3>Resolve</h3>
+                        <p>Webhooks move the task when the merge lands; the closing checklist keeps root cause on record.</p>
+                    </li>
+                    <li class="flow__step reveal">
+                        <span class="flow__num">06</span>
+                        <div class="flow__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 00-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 012-4A12.9 12.9 0 0122 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 01-4 2z"/></svg></div>
+                        <h3>Release</h3>
+                        <p>Ship it in a release whose version number is generated from your project's format.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="features">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="eyebrow">Features</span>
+                    <h2>Everything your team needs.<br /><span class="muted">Nothing it doesn't.</span></h2>
+                </header>
+
+                <div class="bento">
+                    <article class="tile tile--wide tile--code reveal">
+                        <div class="tile__text">
+                            <span class="tile__kicker">Code-aware</span>
+                            <h3>GitHub &amp; GitLab, cloud or self-hosted</h3>
+                            <p>Branches and merge requests from a task, webhooks that move tasks when they open, merge or close, reviews under your own account, and issue sync in either direction.</p>
+                        </div>
+                        <div class="mock mock--mr" aria-hidden="true">
+                            <div class="mock-mr__row"><span class="badge badge--open">Open</span><span class="mock-mr__title">#36 Sign webhook payloads</span></div>
+                            <div class="mock-mr__branch"><code>feature/36-sign-webhook-payloads</code> &rarr; <code>develop</code></div>
+                            <div class="mock-mr__reviews">
+                                <span class="avatar">SA</span><span class="avatar avatar--y">KR</span>
+                                <span class="mock-mr__approved">2 approvals</span>
+                            </div>
+                            <div class="mock-mr__actions"><span class="mock-btn">Rebase</span><span class="mock-btn mock-btn--primary">Merge</span></div>
+                        </div>
+                    </article>
+
+                    <article class="tile tile--tall reveal">
+                        <span class="tile__kicker">Collaboration</span>
+                        <h3>Watchers, @mentions &amp; chat</h3>
+                        <p>Follow tasks, mention teammates and send updates to the tools your team already lives in.</p>
+                        <div class="mock mock--chat" aria-hidden="true">
+                            <div class="bubble"><span class="avatar avatar--sm">RA</span><p><span class="mention">@Kiran</span> can you check this on Android 14?</p></div>
+                            <div class="bubble bubble--me"><p>On it. Branch is up.</p></div>
+                            <div class="chips">
+                                <span>Teams</span><span>Slack</span><span>Google Chat</span><span>Discord</span><span>Mattermost</span><span>Webhook</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tile reveal">
+                        <span class="tile__kicker">Planning</span>
+                        <h3>Backlog, board &amp; timeline</h3>
+                        <p>One backlog for tasks, change requests and bugs, with filters, tags, sub-tasks and blocker links.</p>
+                        <div class="mock mock--status" aria-hidden="true">
+                            <span class="badge badge--new">New</span><span class="badge badge--progress">In progress</span><span class="badge badge--done">Resolved</span>
+                        </div>
+                    </article>
+
+                    <article class="tile reveal">
+                        <span class="tile__kicker">Releases</span>
+                        <h3>Versions that write themselves</h3>
+                        <p>Each project picks a format; Taskist works out the next full or patch version.</p>
+                        <div class="mock mock--version" aria-hidden="true">
+                            <code>{major}.{minor}.{patch}</code><span>&rarr;</span><code class="hl">1.4.3</code>
+                        </div>
+                    </article>
+
+                    <article class="tile reveal">
+                        <span class="tile__kicker">Security</span>
+                        <h3>Single sign-on &amp; 2FA</h3>
+                        <p>Keycloak, Authentik, Entra ID, Google, Okta or any OpenID Connect provider, plus authenticator-app codes.</p>
+                        <div class="mock mock--otp" aria-hidden="true"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span></div>
+                    </article>
+
+                    <article class="tile reveal">
+                        <span class="tile__kicker">Knowledge</span>
+                        <h3>Wiki &amp; announcements</h3>
+                        <p>Per-project pages with history, images and Word export. Announcements with read receipts.</p>
+                    </article>
+
+                    <article class="tile reveal">
+                        <span class="tile__kicker">Insight</span>
+                        <h3>Dashboards &amp; reports</h3>
+                        <p>Workload, created vs resolved, stage duration and a task explorer, all exportable to Excel.</p>
+                    </article>
+
+                    <article class="tile reveal">
+                        <span class="tile__kicker">Your process</span>
+                        <h3>Shape it to fit</h3>
+                        <p>Your own statuses, types, modules and custom fields, placed anywhere on the form. Templates and fine-grained roles.</p>
+                    </article>
+
+                    <article class="tile tile--wide tile--own reveal">
+                        <div class="tile__text">
+                            <span class="tile__kicker">Self-hosted</span>
+                            <h3>Your server. Your data. Your rules.</h3>
+                            <p>Runs on your own SQL Server. Passwords hashed with PBKDF2, secrets encrypted, attachments permission-checked, outbound requests hardened. Light and dark themes, every label translatable, and nothing new switches itself on after an upgrade.</p>
+                        </div>
+                        <ul class="checks">
+                            <li>MIT licence</li>
+                            <li>Upgrades in place</li>
+                            <li>No CDN, no telemetry</li>
+                            <li>Docker or bare metal</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="roadmap" class="py-24 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl font-extrabold text-gray-900">Our Strategic Development Roadmap</h2>
-                    <p class="mt-4 text-xl text-gray-600">A clear path forward, driven by community contribution and professional standards.</p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-core-accent shadow-md">
-                        <h3 class="text-xl font-bold mb-2">Custom Fields & Properties</h3>
-                        <p class="text-gray-600">
-                            Add custom fields to tasks (e.g., impact, complexity) to fit your team's unique workflow and reporting requirements.
-                        </p>
-                        <div class="mt-4 text-sm font-bold text-core-primary">CURRENT FOCUS 🚀</div>
+        <section class="section" id="tour">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="eyebrow">Take the tour</span>
+                    <h2>Clean, fast and <span class="gradient-text">easy on the eyes.</span></h2>
+                </header>
+                <div class="tour reveal">
+                    <div class="tour__tabs" role="tablist" aria-label="Screens">
+                        <button role="tab" id="tab-dashboard" aria-controls="panel-tour" aria-selected="true" data-src="assets/images/screens/dashboard.png" data-alt="Dashboard with task overview, due tasks and charts" data-caption="Due tasks, workload and trends at a glance, per project or across all of them.">Dashboard</button>
+                        <button role="tab" id="tab-task" aria-controls="panel-tour" aria-selected="false" data-src="assets/images/screens/backlog_form.png" data-alt="Task editor with rich-text description and status timeline" data-caption="Status timeline, rich text, comments, history, attachments and linked code in one view." tabindex="-1">Task editor</button>
+                        <button role="tab" id="tab-wiki" aria-controls="panel-tour" aria-selected="false" data-src="assets/images/screens/wiki.png" data-alt="Project wiki with page tree and editor" data-caption="A wiki per project, with folders, version history and images." tabindex="-1">Wiki</button>
+                        <button role="tab" id="tab-signin" aria-controls="panel-tour" aria-selected="false" data-src="assets/images/screens/login.png" data-alt="Sign-in page" data-caption="Branded with your company name, with optional single sign-on and two-factor sign-in." tabindex="-1">Sign-in</button>
                     </div>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-core-primary shadow-md">
-                        <h3 class="text-xl font-bold mb-2">GitHub & GitLab Integration</h3>
-                        <p class="text-gray-600">
-                            Link tasks directly to source control (issues, PRs) to automatically sync status and progress across platforms.
-                        </p>
-                        <div class="mt-4 text-sm font-semibold text-core-primary">PLANNED</div>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-core-primary shadow-md">
-                        <h3 class="text-xl font-bold mb-2">Communication Integration</h3>
-                        <p class="text-gray-600">Get notifications and create/update tasks directly from chat tools like Slack and Microsoft Teams.</p>
-                        <div class="mt-4 text-sm font-semibold text-core-primary">PLANNED</div>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-gray-400 shadow-md opacity-80">
-                        <h3 class="text-xl font-bold mb-2 text-gray-700">Advanced Reporting Module</h3>
-                        <p class="text-gray-600">Generate visual reports on velocity, throughput, and CR resolution rates for executive summaries.</p>
-                        <div class="mt-4 text-sm font-semibold text-gray-500">RESEARCH PHASE</div>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-core-primary shadow-md">
-                        <h3 class="text-xl font-bold mb-2">Public Feature Board</h3>
-                        <p class="text-gray-600">A dedicated view for public feedback, allowing users to submit ideas and vote on future developments.</p>
-                        <div class="mt-4 text-sm font-semibold text-core-primary">PLANNED</div>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-gray-400 shadow-md opacity-80">
-                        <h3 class="text-xl font-bold mb-2 text-gray-700">AI Triage Assistant</h3>
-                        <p class="text-gray-600">An intelligent assistant to help automatically categorize new issues, suggest priority, and assignees.</p>
-                        <div class="mt-4 text-sm font-semibold text-gray-500">RESEARCH PHASE</div>
+                    <div class="tour__panel" id="panel-tour" role="tabpanel" aria-labelledby="tab-dashboard">
+                        <div class="browser">
+                            <div class="browser__bar">
+                                <span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span>
+                            </div>
+                            <img id="tour-image" src="assets/images/screens/dashboard.png" width="1920" height="878" loading="lazy" alt="Dashboard with task overview, due tasks and charts" />
+                        </div>
+                        <p class="tour__caption" id="tour-caption">Due tasks, workload and trends at a glance, per project or across all of them.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="cta" class="py-24">
-            <div class="container mx-auto px-6 text-center">
-                <div class="gradient-bg-custom max-w-5xl mx-auto p-16 rounded-3xl shadow-2xl">
-                    <h2 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">Take Control of Your Project.</h2>
-                    <p class="mt-4 text-xl text-white/80">
-                        Taskist offers a simple, powerful, and secure way to manage the flow of development work. Deploy it today.
-                    </p>
-                    <div class="mt-10">
-                        <a href="https://github.com/taskist/taskist"
-                           target="_blank"
-                           class="bg-white text-core-primary font-bold px-12 py-4 rounded-xl shadow-xl hover:bg-gray-100 transition-all transform hover:scale-105">
-                            Star on GitHub
-                        </a>
+        <section class="section section--alt" id="whats-new">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="eyebrow">Released 2 December 2026</span>
+                    <h2>What's new in <span class="gradient-text">1.2</span></h2>
+                    <p>Better collaboration. Upgrading from 1.1 is in place, and nothing new switches itself on.</p>
+                </header>
+                <div class="news">
+                    <article class="news__card reveal">
+                        <div class="news__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                        <h3>Watch tasks</h3>
+                        <p>Hear about status, assignee and comment changes in the app or by e-mail. Creators, developers, testers and commenters watch automatically.</p>
+                    </article>
+                    <article class="news__card reveal">
+                        <div class="news__icon">@</div>
+                        <h3>@mentions</h3>
+                        <p>Type <code>@</code> to notify someone who can see the task. Mentions follow renames, and you never get the same news twice.</p>
+                    </article>
+                    <article class="news__card reveal">
+                        <div class="news__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></div>
+                        <h3>Task links</h3>
+                        <p>Blocks, duplicates and relates to. Blocked tasks get a badge, and closing a blocker asks first.</p>
+                    </article>
+                    <article class="news__card reveal">
+                        <div class="news__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+                        <h3>Task templates</h3>
+                        <p>Pre-fill the description, priority, module and tags per task type, shared or per project.</p>
+                    </article>
+                </div>
+                <div class="links-row reveal">
+                    <a href="https://github.com/Taskist/taskist/releases/tag/v1.2.0" target="_blank" rel="noopener">Release notes &rarr;</a>
+                    <a href="https://github.com/Taskist/taskist/blob/develop/CHANGELOG.md" target="_blank" rel="noopener">Changelog &rarr;</a>
+                    <a href="https://github.com/Taskist/taskist/blob/develop/UPGRADING.md" target="_blank" rel="noopener">Upgrading &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="quick-start">
+            <div class="container quick">
+                <div class="quick__text reveal">
+                    <span class="eyebrow">Quick start</span>
+                    <h2>Running in <span class="gradient-text">two minutes.</span></h2>
+                    <p>One command gives you the app, the database and a seeded administrator. All you need is Docker with Compose v2.</p>
+                    <ol class="steps">
+                        <li><strong>Clone</strong> the repository and copy <code>.env.example</code> to <code>.env</code>.</li>
+                        <li><strong>Set</strong> a strong <code>MSSQL_SA_PASSWORD</code>.</li>
+                        <li><strong>Start</strong> it and open <code>http://localhost:8080</code>.</li>
+                    </ol>
+                    <p class="note">Sign in as <code>admin@taskist.org</code> / <code>Admin@123</code>, change that password straight away, and put the app behind TLS before exposing it. Prefer a manual install? See the <a href="https://github.com/Taskist/taskist#readme" target="_blank" rel="noopener">README</a>.</p>
+                </div>
+                <div class="terminal reveal">
+                    <div class="terminal__bar">
+                        <span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span>
+                        <span class="terminal__title">bash</span>
+                        <button class="terminal__copy" type="button" data-copy-target="quick-cmds" data-copy-label>Copy</button>
+                    </div>
+<pre class="terminal__body" id="quick-cmds"><code><span class="t-p">$</span> git clone https://github.com/Taskist/taskist.git
+<span class="t-p">$</span> cd taskist
+<span class="t-p">$</span> cp .env.example .env   <span class="t-c"># set MSSQL_SA_PASSWORD</span>
+<span class="t-p">$</span> docker compose up -d
+<span class="t-ok">✔ Container taskist-db-1       Healthy</span>
+<span class="t-ok">✔ Container taskist-migrate-1  Exited</span>
+<span class="t-ok">✔ Container taskist-web-1      Started</span></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="roadmap">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="eyebrow">Roadmap</span>
+                    <h2>Where we're going next.</h2>
+                    <p>A plan, not a promise. Tell us what blocks you in <a href="https://github.com/Taskist/taskist/discussions/categories/ideas" target="_blank" rel="noopener">Discussions &rarr; Ideas</a>.</p>
+                </header>
+                <ol class="road">
+                    <li class="road__item road__item--done reveal">
+                        <span class="road__ver">1.1</span>
+                        <span class="road__status">Released</span>
+                        <h3>Sign in with your company account</h3>
+                        <p>Single sign-on with OpenID Connect and two-factor sign-in.</p>
+                    </li>
+                    <li class="road__item road__item--done reveal">
+                        <span class="road__ver">1.2</span>
+                        <span class="road__status">Released</span>
+                        <h3>Better collaboration</h3>
+                        <p>@mentions, watchers, task templates and task links.</p>
+                    </li>
+                    <li class="road__item road__item--next reveal">
+                        <span class="road__ver">1.3</span>
+                        <span class="road__status">Next</span>
+                        <h3>Bring your history with you</h3>
+                        <p>Import from CSV, Excel, Jira, Redmine, Trello and Azure DevOps. Keyboard shortcuts.</p>
+                    </li>
+                    <li class="road__item reveal">
+                        <span class="road__ver">1.4</span>
+                        <span class="road__status">Planned</span>
+                        <h3>Build on Taskist</h3>
+                        <p>REST API, personal access tokens and due-date reminders.</p>
+                    </li>
+                    <li class="road__item reveal">
+                        <span class="road__ver">1.5</span>
+                        <span class="road__status">Planned</span>
+                        <h3>Plan sprints</h3>
+                        <p>Estimates, time logging, sprints and burndown, per project.</p>
+                    </li>
+                    <li class="road__item reveal">
+                        <span class="road__ver">2.0</span>
+                        <span class="road__status">Planned</span>
+                        <h3>Runs on PostgreSQL</h3>
+                        <p>PostgreSQL as an alternative to SQL Server.</p>
+                    </li>
+                </ol>
+                <div class="links-row reveal">
+                    <a href="https://github.com/Taskist/taskist/blob/develop/ROADMAP.md" target="_blank" rel="noopener">Read the full roadmap &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta__box reveal">
+                    <div class="cta__glow" aria-hidden="true"></div>
+                    <img src="assets/images/icon-192.png" width="72" height="72" alt="" class="cta__icon" />
+                    <h2>Take control of your project.</h2>
+                    <p>Free, open source and yours to run. Star the repository to follow new releases.</p>
+                    <div class="cta__actions">
+                        <a href="https://github.com/Taskist/taskist" class="btn btn--light btn--lg" target="_blank" rel="noopener">Star on GitHub</a>
+                        <a href="https://github.com/Taskist/taskist/discussions" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">Join the discussion</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer id="footer" class="bg-white border-t border-gray-200">
-        <div class="container mx-auto px-6 py-10">
-            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
-                <div class="mb-4 md:mb-0">
-                    <p class="text-gray-500 mt-1">
-                        <img src="assets/images/logo.png" class="footer-logo" alt="Taskist" /> &copy; 2025 Taskist Project. Open Source. MIT Licensed.
-                    </p>
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <img src="assets/images/logo.png" width="135" height="30" alt="Taskist" />
+                <p>Open-source task &amp; bug tracking for software teams.<br />&copy; 2026 Taskist Project · MIT licence.</p>
+            </div>
+            <div class="footer__cols">
+                <div>
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#tour">Tour</a>
+                    <a href="#roadmap">Roadmap</a>
+                    <a href="https://github.com/Taskist/taskist/releases" target="_blank" rel="noopener">Releases</a>
                 </div>
-                <div class="flex items-center space-x-6">
-                    <a href="#features" class="text-gray-500 hover:text-core-primary">Features</a>
-                    <a href="https://github.com/taskist/taskist" target="_blank" class="text-gray-500 hover:text-core-primary">Repository</a>
-                    <a href="https://github.com/Taskist/taskist/issues/new" target="_blank" class="text-gray-500 hover:text-core-primary font-bold">Report an Issue</a>
+                <div>
+                    <h4>Docs</h4>
+                    <a href="https://github.com/Taskist/taskist#readme" target="_blank" rel="noopener">README</a>
+                    <a href="https://github.com/Taskist/taskist/blob/develop/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+                    <a href="https://github.com/Taskist/taskist/blob/develop/UPGRADING.md" target="_blank" rel="noopener">Upgrading</a>
+                    <a href="https://github.com/Taskist/taskist/blob/develop/SECURITY.md" target="_blank" rel="noopener">Security</a>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <a href="https://github.com/Taskist/taskist" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://github.com/Taskist/taskist/discussions" target="_blank" rel="noopener">Discussions</a>
+                    <a href="https://github.com/Taskist/taskist/blob/develop/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+                    <a href="https://github.com/Taskist/taskist/issues/new/choose" target="_blank" rel="noopener">Report an issue</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const mobileMenuButton = document.getElementById("mobile-menu-button");
-            const mobileMenu = document.getElementById("mobile-menu");
-
-            mobileMenuButton.addEventListener("click", () => {
-                mobileMenu.classList.toggle("hidden");
-            });
-
-            // Close menu when a link is clicked
-            const navLinks = mobileMenu.querySelectorAll("a");
-            navLinks.forEach((link) => {
-                link.addEventListener("click", () => {
-                    mobileMenu.classList.add("hidden");
-                });
-            });
-        });
-    </script>
 </body>
 </html>
